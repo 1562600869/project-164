@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 颜色变量调色板 - 使用文档</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>CSS 颜色变量调色板</h1>
+    <p>使用文档 &mdash; 定义与应用指南</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 变量定义总览 -->
+    <section class="section">
+      <h2>变量定义总览</h2>
+      <p>本调色板通过 CSS 自定义属性（Custom Properties）在 <code>:root</code> 中定义四个核心颜色变量，供全局复用：</p>
+      <div class="code-block">
+        <pre><code>:root {
+  --primary:   #4A90D9;  /* 主色调 - 品牌蓝 */
+  --secondary: #7B68EE;  /* 辅助色 - 中紫 */
+  --bg:        #F5F7FA;  /* 背景色 - 浅灰白 */
+  --text:      #2C3E50;  /* 文字色 - 深蓝灰 */
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 各变量详细说明 -->
+    <section class="section">
+      <h2>变量详细说明</h2>
+
+      <!-- --primary -->
+      <div class="var-card">
+        <div class="var-header">
+          <span class="color-swatch swatch-primary"></span>
+          <div>
+            <h3><code>--primary</code></h3>
+            <p class="var-value">#4A90D9 &middot; rgb(74, 144, 217)</p>
+          </div>
+        </div>
+        <div class="var-body">
+          <p><strong>定义：</strong>品牌主色调，用于承载核心视觉识别。选用沉稳的蓝色，兼具专业感与可读性。</p>
+          <p><strong>典型应用场景：</strong></p>
+          <ul>
+            <li>主要操作按钮的背景色</li>
+            <li>链接文字的默认颜色</li>
+            <li>导航栏、页头等品牌区域的主色</li>
+            <li>选中状态、聚焦高亮的指示色</li>
+          </ul>
+          <p><strong>用法示例：</strong></p>
+          <div class="code-block">
+            <pre><code>.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+a {
+  color: var(--primary);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- --secondary -->
+      <div class="var-card">
+        <div class="var-header">
+          <span class="color-swatch swatch-secondary"></span>
+          <div>
+            <h3><code>--secondary</code></h3>
+            <p class="var-value">#7B68EE &middot; rgb(123, 104, 238)</p>
+          </div>
+        </div>
+        <div class="var-body">
+          <p><strong>定义：</strong>辅助色调，用于补充主色并增加视觉层次。选用中紫色，与主色蓝形成和谐对比。</p>
+          <p><strong>典型应用场景：</strong></p>
+          <ul>
+            <li>次要操作按钮（如「取消」「了解更多」）</li>
+            <li>标签、徽章等装饰性元素</li>
+            <li>hover 状态的过渡色</li>
+            <li>图表中的辅助数据系列颜色</li>
+          </ul>
+          <p><strong>用法示例：</strong></p>
+          <div class="code-block">
+            <pre><code>.btn-secondary {
+  background-color: var(--secondary);
+  color: #ffffff;
+}
+
+.badge {
+  background-color: var(--secondary);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- --bg -->
+      <div class="var-card">
+        <div class="var-header">
+          <span class="color-swatch swatch-bg"></span>
+          <div>
+            <h3><code>--bg</code></h3>
+            <p class="var-value">#F5F7FA &middot; rgb(245, 247, 250)</p>
+          </div>
+        </div>
+        <div class="var-body">
+          <p><strong>定义：</strong>全局背景色，提供柔和、低干扰的页面底色。选用浅灰白色，长时间阅读不易疲劳。</p>
+          <p><strong>典型应用场景：</strong></p>
+          <ul>
+            <li>页面 <code>body</code> 的背景色</li>
+            <li>卡片、面板等容器的背景</li>
+            <li>表格的交替行背景</li>
+            <li>输入框的默认背景色</li>
+          </ul>
+          <p><strong>用法示例：</strong></p>
+          <div class="code-block">
+            <pre><code>body {
+  background-color: var(--bg);
+}
+
+.card {
+  background-color: var(--bg);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- --text -->
+      <div class="var-card">
+        <div class="var-header">
+          <span class="color-swatch swatch-text"></span>
+          <div>
+            <h3><code>--text</code></h3>
+            <p class="var-value">#2C3E50 &middot; rgb(44, 62, 80)</p>
+          </div>
+        </div>
+        <div class="var-body">
+          <p><strong>定义：</strong>主体文字色，保证文本在浅色背景上的可读性。选用深蓝灰色，比纯黑更柔和，减少视觉疲劳。</p>
+          <p><strong>典型应用场景：</strong></p>
+          <ul>
+            <li>正文段落文字</li>
+            <li>标题文字</li>
+            <li>表单标签（label）</li>
+            <li>列表项文字</li>
+          </ul>
+          <p><strong>用法示例：</strong></p>
+          <div class="code-block">
+            <pre><code>body {
+  color: var(--text);
+}
+
+h1, h2, h3 {
+  color: var(--text);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实际效果演示 -->
+    <section class="section">
+      <h2>实际效果演示</h2>
+
+      <h3>按钮</h3>
+      <div class="demo-row">
+        <button class="btn btn-primary">主要按钮 (--primary)</button>
+        <button class="btn btn-secondary">次要按钮 (--secondary)</button>
+        <button class="btn btn-outline">轮廓按钮 (--primary 边框)</button>
+      </div>
+
+      <h3>背景与卡片</h3>
+      <div class="demo-cards">
+        <div class="demo-card">
+          <h4>默认卡片</h4>
+          <p>使用 <code>--bg</code> 作为背景色，<code>--text</code> 作为文字颜色，营造清爽的阅读体验。</p>
+        </div>
+        <div class="demo-card demo-card-primary">
+          <h4>主色卡片</h4>
+          <p>使用 <code>--primary</code> 作为背景，白色文字，适合突出展示重要信息。</p>
+        </div>
+        <div class="demo-card demo-card-secondary">
+          <h4>辅助色卡片</h4>
+          <p>使用 <code>--secondary</code> 作为背景，白色文字，适合装饰性或次要信息展示。</p>
+        </div>
+      </div>
+
+      <h3>文字排版</h3>
+      <div class="demo-typography">
+        <h4 class="typo-heading">这是标题文字 (--text)</h4>
+        <p class="typo-body">这是正文段落，使用 <code>--text</code> 颜色。CSS 自定义属性让我们可以集中管理颜色，只需修改 <code>:root</code> 中的变量值，即可全局生效。</p>
+        <p class="typo-link">这是一个<a href="#">链接示例</a>，使用 <code>--primary</code> 颜色。</p>
+      </div>
+
+      <h3>无障碍对比度</h3>
+      <div class="contrast-table-wrapper">
+        <table class="contrast-table">
+          <thead>
+            <tr>
+              <th>组合</th>
+              <th>前景</th>
+              <th>背景</th>
+              <th>预览</th>
+              <th>WCAG AA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>文字 / 背景</td>
+              <td><code>--text</code></td>
+              <td><code>--bg</code></td>
+              <td><span class="contrast-preview cp-text-bg">示例文字</span></td>
+              <td class="pass">通过</td>
+            </tr>
+            <tr>
+              <td>白字 / 主色</td>
+              <td>#FFFFFF</td>
+              <td><code>--primary</code></td>
+              <td><span class="contrast-preview cp-white-primary">示例文字</span></td>
+              <td class="pass">通过</td>
+            </tr>
+            <tr>
+              <td>白字 / 辅助色</td>
+              <td>#FFFFFF</td>
+              <td><code>--secondary</code></td>
+              <td><span class="contrast-preview cp-white-secondary">示例文字</span></td>
+              <td class="warn">需验证</td>
+            </tr>
+            <tr>
+              <td>主色 / 背景</td>
+              <td><code>--primary</code></td>
+              <td><code>--bg</code></td>
+              <td><span class="contrast-preview cp-primary-bg">示例文字</span></td>
+              <td class="pass">通过</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 使用建议 -->
+    <section class="section">
+      <h2>使用建议</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>统一入口</h4>
+          <p>所有颜色变量集中定义在 <code>:root</code> 中，方便统一修改和主题切换。</p>
+        </div>
+        <div class="tip-card">
+          <h4>避免硬编码</h4>
+          <p>任何需要使用这四种颜色的地方，都应通过 <code>var(--xxx)</code> 引用，禁止直接写十六进制值。</p>
+        </div>
+        <div class="tip-card">
+          <h4>派生颜色</h4>
+          <p>需要更浅或更深的变体时，可搭配 <code>opacity</code> 或 CSS 函数，而非新建变量。</p>
+        </div>
+        <div class="tip-card">
+          <h4>无障碍优先</h4>
+          <p>确保前景与背景的对比度满足 WCAG AA 标准（普通文字 ≥ 4.5:1）。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>CSS 颜色变量调色板使用文档</p>
+  </footer>
+
+</body>
+</html>

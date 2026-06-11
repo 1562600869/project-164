@@ -1,0 +1,407 @@
+/* =============================================
+   CSS 颜色变量调色板 - 样式文件
+   ============================================= */
+
+/* --- 核心颜色变量定义 --- */
+:root {
+  --primary:   #4A90D9;  /* 主色调 - 品牌蓝 */
+  --secondary: #7B68EE;  /* 辅助色 - 中紫 */
+  --bg:        #F5F7FA;  /* 背景色 - 浅灰白 */
+  --text:      #2C3E50;  /* 文字色 - 深蓝灰 */
+}
+
+/* --- 基础重置与全局样式 --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* --- 页头 --- */
+.header {
+  background-color: var(--primary);
+  color: #ffffff;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* --- 容器 --- */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* --- 章节 --- */
+.section {
+  margin-bottom: 48px;
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--primary);
+  display: inline-block;
+}
+
+.section h3 {
+  font-size: 1.15rem;
+  color: var(--text);
+  margin: 24px 0 12px;
+}
+
+/* --- 代码块 --- */
+.code-block {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 8px;
+  padding: 20px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  background-color: #e8ecf1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  color: var(--primary);
+}
+
+.code-block code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* --- 变量卡片 --- */
+.var-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.var-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.color-swatch {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+}
+
+.swatch-primary   { background-color: var(--primary); }
+.swatch-secondary { background-color: var(--secondary); }
+.swatch-bg        { background-color: var(--bg); }
+.swatch-text      { background-color: var(--text); }
+
+.var-header h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.var-value {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #7f8c9b;
+}
+
+.var-body {
+  padding: 20px 24px;
+}
+
+.var-body ul {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+
+.var-body li {
+  margin-bottom: 4px;
+}
+
+/* --- 演示：按钮 --- */
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  font-family: inherit;
+}
+
+.btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* --- 演示：卡片 --- */
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 12px 0 24px;
+}
+
+.demo-card {
+  background-color: var(--bg);
+  border: 1px solid #dde2e9;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.demo-card h4 {
+  margin-bottom: 8px;
+}
+
+.demo-card-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.demo-card-primary code {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.demo-card-secondary {
+  background-color: var(--secondary);
+  color: #ffffff;
+  border-color: var(--secondary);
+}
+
+.demo-card-secondary code {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* --- 演示：文字排版 --- */
+.demo-typography {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 24px;
+  margin: 12px 0 24px;
+  border: 1px solid #dde2e9;
+}
+
+.typo-heading {
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.typo-body {
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.typo-link a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.typo-link a:hover {
+  border-bottom-color: var(--primary);
+}
+
+/* --- 对比度表格 --- */
+.contrast-table-wrapper {
+  overflow-x: auto;
+  margin: 12px 0 24px;
+}
+
+.contrast-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #dde2e9;
+}
+
+.contrast-table th,
+.contrast-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.contrast-table th {
+  background-color: var(--text);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contrast-preview {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.cp-text-bg {
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.cp-white-primary {
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.cp-white-secondary {
+  color: #ffffff;
+  background-color: var(--secondary);
+}
+
+.cp-primary-bg {
+  color: var(--primary);
+  background-color: var(--bg);
+}
+
+.pass {
+  color: #27ae60;
+  font-weight: 600;
+}
+
+.warn {
+  color: #e67e22;
+  font-weight: 600;
+}
+
+/* --- 使用建议网格 --- */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.tip-card {
+  background-color: #ffffff;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.tip-card h4 {
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+
+/* --- 页脚 --- */
+.footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: #7f8c9b;
+  font-size: 0.9rem;
+  border-top: 1px solid #dde2e9;
+  margin-top: 24px;
+}
+
+/* --- 响应式 --- */
+@media (max-width: 600px) {
+  .header {
+    padding: 32px 16px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .var-header {
+    padding: 16px;
+  }
+
+  .var-body {
+    padding: 16px;
+  }
+
+  .demo-row {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
