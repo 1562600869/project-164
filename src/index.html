@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 颜色变量调色板 - 使用文档</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>CSS 颜色变量调色板使用文档</h1>
+    <p>本项目定义了一套简洁的 CSS 自定义属性（CSS Variables）调色板，包含四个核心颜色变量，适用于构建统一、可维护的界面配色方案。</p>
+
+    <h2>一、变量定义</h2>
+    <p>所有颜色变量在 <code>:root</code> 选择器中定义，可在整个文档中复用。</p>
+
+    <div class="code-block">
+<span class="comment">/* CSS 颜色变量调色板 */</span>
+<span class="property">:root</span> {
+  <span class="property">--primary</span>: <span class="value">#3b82f6</span>;      <span class="comment">/* 主色调 - 蓝色 */</span>
+  <span class="property">--secondary</span>: <span class="value">#10b981</span>;    <span class="comment">/* 辅助色 - 绿色 */</span>
+  <span class="property">--bg</span>: <span class="value">#f8fafc</span>;           <span class="comment">/* 背景色 - 浅灰白 */</span>
+  <span class="property">--text</span>: <span class="value">#1e293b</span>;         <span class="comment">/* 文字色 - 深灰蓝 */</span>
+}
+    </div>
+
+    <h2>二、色卡预览</h2>
+    <div class="color-palette">
+      <div class="color-card">
+        <div class="color-swatch primary">Primary</div>
+        <div class="color-info">
+          <h3>--primary</h3>
+          <p>主色调，鲜明的蓝色，用于强调和交互元素。</p>
+          <code>#3b82f6</code>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-swatch secondary">Secondary</div>
+        <div class="color-info">
+          <h3>--secondary</h3>
+          <p>辅助色，清新的绿色，用于成功状态和次要操作。</p>
+          <code>#10b981</code>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-swatch bg">Background</div>
+        <div class="color-info">
+          <h3>--bg</h3>
+          <p>背景色，柔和的浅灰白色，提供舒适的阅读体验。</p>
+          <code>#f8fafc</code>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-swatch text">Text</div>
+        <div class="color-info">
+          <h3>--text</h3>
+          <p>文字色，深沉的灰蓝色，确保良好的可读性。</p>
+          <code>#1e293b</code>
+        </div>
+      </div>
+    </div>
+
+    <h2>三、典型应用场景</h2>
+
+    <h3>3.1 按钮（Buttons）</h3>
+    <p>使用 <code>--primary</code> 和 <code>--secondary</code> 作为按钮背景色，搭配白色文字，形成清晰的交互引导。</p>
+
+    <div class="button-examples">
+      <button class="btn btn-primary">主要按钮 (Primary)</button>
+      <button class="btn btn-secondary">次要按钮 (Secondary)</button>
+      <button class="btn btn-outline">描边按钮 (Outline)</button>
+    </div>
+
+    <div class="code-block">
+<span class="comment">/* 主要按钮 */</span>
+<span class="property">.btn-primary</span> {
+  <span class="property">background-color</span>: <span class="value">var(--primary)</span>;
+  <span class="property">color</span>: <span class="value">white</span>;
+}
+
+<span class="comment">/* 次要按钮 */</span>
+<span class="property">.btn-secondary</span> {
+  <span class="property">background-color</span>: <span class="value">var(--secondary)</span>;
+  <span class="property">color</span>: <span class="value">white</span>;
+}
+
+<span class="comment">/* 描边按钮 */</span>
+<span class="property">.btn-outline</span> {
+  <span class="property">background-color</span>: <span class="value">transparent</span>;
+  <span class="property">color</span>: <span class="value">var(--primary)</span>;
+  <span class="property">border</span>: <span class="value">2px solid var(--primary)</span>;
+}
+    </div>
+
+    <h3>3.2 背景（Backgrounds）</h3>
+    <p>使用 <code>--bg</code> 作为页面主背景色，<code>--primary</code> 和 <code>--secondary</code> 用于卡片或区块的高亮背景。</p>
+
+    <div class="background-examples">
+      <div class="bg-example bg-primary">
+        <h4>主色背景区域</h4>
+        <p>适用于横幅、头部导航或强调区块。文字使用白色以确保对比度。</p>
+      </div>
+      <div class="bg-example bg-secondary">
+        <h4>辅助色背景区域</h4>
+        <p>适用于成功提示、特色卡片或次要信息区块。</p>
+      </div>
+      <div class="bg-example bg-default">
+        <h4>默认背景区域</h4>
+        <p>适用于页面主体背景，搭配 --text 色文字，提供舒适的阅读体验。</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+<span class="comment">/* 页面背景 */</span>
+<span class="property">body</span> {
+  <span class="property">background-color</span>: <span class="value">var(--bg)</span>;
+  <span class="property">color</span>: <span class="value">var(--text)</span>;
+}
+
+<span class="comment">/* 主色背景区块 */</span>
+<span class="property">.bg-primary</span> {
+  <span class="property">background-color</span>: <span class="value">var(--primary)</span>;
+  <span class="property">color</span>: <span class="value">white</span>;
+}
+
+<span class="comment">/* 辅助色背景区块 */</span>
+<span class="property">.bg-secondary</span> {
+  <span class="property">background-color</span>: <span class="value">var(--secondary)</span>;
+  <span class="property">color</span>: <span class="value">white</span>;
+}
+    </div>
+
+    <h3>3.3 文字（Text）</h3>
+    <p>使用 <code>--text</code> 作为正文默认颜色，<code>--primary</code> 和 <code>--secondary</code> 用于标题、链接和强调文字。</p>
+
+    <div class="text-examples">
+      <p class="text-primary">主色文字 — 适用于标题、链接和可点击元素。</p>
+      <p class="text-secondary">辅助色文字 — 适用于成功提示、标签和次要标题。</p>
+      <p class="text-default">默认文字 — 适用于正文内容，提供良好的可读性。</p>
+      <p class="text-muted">弱化文字 — 通过降低透明度实现，适用于辅助说明和时间戳。</p>
+    </div>
+
+    <div class="code-block">
+<span class="comment">/* 默认正文 */</span>
+<span class="property">p</span> {
+  <span class="property">color</span>: <span class="value">var(--text)</span>;
+}
+
+<span class="comment">/* 标题和链接 */</span>
+<span class="property">h1, a</span> {
+  <span class="property">color</span>: <span class="value">var(--primary)</span>;
+}
+
+<span class="comment">/* 成功提示文字 */</span>
+<span class="property">.text-success</span> {
+  <span class="property">color</span>: <span class="value">var(--secondary)</span>;
+}
+
+<span class="comment">/* 弱化文字（如时间戳、辅助说明） */</span>
+<span class="property">.text-muted</span> {
+  <span class="property">color</span>: <span class="value">var(--text)</span>;
+  <span class="property">opacity</span>: <span class="value">0.7</span>;
+}
+    </div>
+
+    <h2>四、使用场景速查表</h2>
+    <table class="usage-table">
+      <thead>
+        <tr>
+          <th>变量</th>
+          <th>色值</th>
+          <th>适用场景</th>
+          <th>示例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--primary</code></td>
+          <td>#3b82f6</td>
+          <td>主按钮、标题、链接、导航高亮</td>
+          <td>CTA 按钮、页面标题</td>
+        </tr>
+        <tr>
+          <td><code>--secondary</code></td>
+          <td>#10b981</td>
+          <td>次要按钮、成功提示、标签</td>
+          <td>确认按钮、成功消息</td>
+        </tr>
+        <tr>
+          <td><code>--bg</code></td>
+          <td>#f8fafc</td>
+          <td>页面背景、卡片背景、分割区域</td>
+          <td>body 背景、内容卡片</td>
+        </tr>
+        <tr>
+          <td><code>--text</code></td>
+          <td>#1e293b</td>
+          <td>正文文字、标题、表单标签</td>
+          <td>段落文本、列表项</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>五、最佳实践</h2>
+    <div class="usage-scenarios">
+      <div class="scenario-card">
+        <h4>对比度与可读性</h4>
+        <ul>
+          <li>深色文字 (--text) 配浅色背景 (--bg) 确保 WCAG AA 标准</li>
+          <li>白色文字配 --primary 或 --secondary 背景时对比度充足</li>
+          <li>避免在 --primary 背景上使用 --secondary 文字（对比度不足）</li>
+        </ul>
+      </div>
+
+      <div class="scenario-card">
+        <h4>主题扩展</h4>
+        <ul>
+          <li>修改变量值即可全局切换主题，无需逐一替换</li>
+          <li>可新增 --primary-hover 等变量扩展交互状态</li>
+          <li>建议保持调色板精简（4-6 个核心变量为宜）</li>
+        </ul>
+      </div>
+
+      <div class="scenario-card">
+        <h4>一致性原则</h4>
+        <ul>
+          <li>相同功能使用相同颜色变量，保持视觉统一</li>
+          <li>所有主操作按钮统一使用 --primary</li>
+          <li>所有正文文字统一使用 --text</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>六、快速上手</h2>
+    <p>将 <code>styles.css</code> 引入你的 HTML 文件即可开始使用：</p>
+    <div class="code-block">
+<span class="property">&lt;link</span> <span class="value">rel="stylesheet"</span> <span class="value">href="styles.css"</span><span class="property">&gt;</span>
+    </div>
+    <p>然后在你的 CSS 中直接引用变量：</p>
+    <div class="code-block">
+<span class="property">.my-component</span> {
+  <span class="property">background</span>: <span class="value">var(--bg)</span>;
+  <span class="property">color</span>: <span class="value">var(--text)</span>;
+  <span class="property">border</span>: <span class="value">1px solid var(--primary)</span>;
+}
+    </div>
+  </div>
+</body>
+</html>
